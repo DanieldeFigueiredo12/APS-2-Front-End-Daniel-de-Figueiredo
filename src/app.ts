@@ -1,0 +1,35 @@
+import express from "express";
+import categoryRoutes from "./routes/categoryRoutes.js";
+import productRoutes from "./routes/productRoutes.js";
+
+const app = express();
+app.use(express.json());
+
+// =================
+// Root
+// =================
+app.get("/", (_req, res) => {
+    res.status(200).json({
+        message: "API Restaurante",
+        version: "1.0.0",
+    });
+});
+
+// =================
+// Categories
+// =================
+app.use("/categories", categoryRoutes);
+
+// =================
+// Products
+// =================
+app.use("/products", productRoutes);
+
+// =================
+// Rota não encontrada
+// =================
+app.use((_req, res) => {
+    res.status(404).json({ message: "Rota não encontrada." });
+});
+
+export default app;
